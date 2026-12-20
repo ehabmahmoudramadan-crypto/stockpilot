@@ -15,24 +15,41 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack the source
+        run: |
+          mkdir -p src
+          tar -xzf source.tar.gz -C src
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install
+        working-directory: src
+        run: npm ci --no-audit --no-fund
+      - name: Build the static export
+        working-directory: src
+        env:
+          NEXT_PUBLIC_BASE_PATH: /stockpilot
+          NEXT_PUBLIC_SUPABASE_URL: https://upwroomfdghoipaegyrz.supabase.co
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: sb_publishable_mPOEaDiEZj2G-uSS-hmDjw_oP5KoA0t
+          NEXT_PUBLIC_DEMO_EMAIL: demo@stockpilot.app
+          NEXT_PUBLIC_DEMO_PASSWORD: StockPilot2026!
+        run: npm run build
+      - name: Pages marker
+        run: touch src/out/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: src/out
   deploy:
+    needs: build
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - name: Unpack the static build
-        run: |
-          mkdir -p _site
-          tar -xzf site.tar.gz -C _site
-          touch _site/.nojekyll
-          ls _site | head
-      - uses: actions/configure-pages@v5
-        with:
-          enablement: true
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
