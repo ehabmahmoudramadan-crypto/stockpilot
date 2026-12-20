@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* LeadFlow design tokens */
+    --background: #F8FAFC;
+    --surface: #FFFFFF;
+    --foreground: #172554;
+    --primary: #2563EB;
+    --primary-hover: #1D4ED8;
+    --accent: #14B8A6;
+    --border: #E2E8F0;
+    --muted: #64748B;
+    --success: #16A34A;
+    --warning: #F59E0B;
+    --danger: #DC2626;
+
+    --font-inter: 'Inter';
+    --font-heading: 'Manrope';
+    --font-arabic: 'IBM Plex Sans Arabic';
+    --font-arabic-heading: 'Alexandria';
+  }
+  * { @apply border-border; }
+  html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+  h1, h2, h3 { font-family: var(--font-heading), var(--font-inter), system-ui, sans-serif; letter-spacing: -0.015em; }
+  [dir='rtl'] h1, [dir='rtl'] h2, [dir='rtl'] h3 { font-family: var(--font-arabic-heading), var(--font-arabic), sans-serif; letter-spacing: 0; }
+  [dir='rtl'] body { font-family: var(--font-arabic), var(--font-inter), sans-serif; }
+  body { @apply bg-canvas text-navy-900; }
+  ::selection { @apply bg-primary/15; }
+  :focus-visible { @apply outline-none ring-2 ring-primary/60 ring-offset-2 ring-offset-white; }
+}
+
+@layer components {
+  .lf-card { @apply rounded-xl border border-slate-200/80 bg-white shadow-card; }
+  .lf-hover { @apply transition-all duration-200 hover:-translate-y-[1px] hover:shadow-card-hover; }
+  .lf-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+  .lf-scroll::-webkit-scrollbar-thumb { @apply rounded-full bg-slate-300; }
+  .lf-scroll::-webkit-scrollbar-track { background: transparent; }
+  .lf-grid-bg {
+    background-image: radial-gradient(circle at 1px 1px, rgba(23, 37, 84, 0.07) 1px, transparent 0);
+    background-size: 22px 22px;
+  }
+}
+
+.hl { @apply rounded bg-warning-100 px-0.5 text-navy-900; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

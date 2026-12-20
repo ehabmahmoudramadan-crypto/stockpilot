@@ -1,0 +1,38 @@
+name: seed-source
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace main with the browsable source tree
+        run: |
+          mkdir -p /tmp/src
+          tar -xzf source.tar.gz -C /tmp/src
+          cd /tmp/src
+          git init -b main
+          git config user.name "StockPilot bot"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "StockPilot: source tree, schema and static build"
+          git push --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" main
+      - name: Publish Pages
+        run: |
+          mkdir -p _site
+          tar -xzf /tmp/src/site.tar.gz -C _site
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v4

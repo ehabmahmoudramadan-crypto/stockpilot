@@ -1,0 +1,96 @@
+import type { Config } from 'tailwindcss';
+
+const config: Config = {
+  darkMode: ['class'],
+  content: ['./app/**/*.{ts,tsx}', './components/**/*.{ts,tsx}', './lib/**/*.{ts,tsx}'],
+  theme: {
+    container: { center: true, padding: '2rem', screens: { '2xl': '1400px' } },
+    extend: {
+      colors: {
+        border: 'hsl(var(--border))',
+        input: 'hsl(var(--input))',
+        ring: 'hsl(var(--ring))',
+        background: 'hsl(var(--background))',
+        foreground: 'hsl(var(--foreground))',
+        surface: '#FFFFFF',
+        canvas: '#F8FAFC',
+        navy: {
+          DEFAULT: '#172554',
+          50: '#F1F5FD',
+          100: '#E2E8F7',
+          400: '#5B74A8',
+          600: '#1E3A8A',
+          700: '#1B3277',
+          800: '#172554',
+          900: '#111C3F',
+        },
+        primary: {
+          DEFAULT: '#2563EB',
+          foreground: '#FFFFFF',
+          50: '#EFF6FF',
+          100: '#DBEAFE',
+          200: '#BFDBFE',
+          600: '#2563EB',
+          700: '#1D4ED8',
+        },
+        accent: {
+          DEFAULT: '#14B8A6',
+          foreground: '#FFFFFF',
+          50: '#F0FDFA',
+          100: '#CCFBF1',
+          600: '#0D9488',
+        },
+        warning: {
+          DEFAULT: '#F59E0B',
+          foreground: '#78350F',
+          50: '#FFFBEB',
+          100: '#FEF3C7',
+          600: '#D97706',
+        },
+        success: {
+          DEFAULT: '#16A34A',
+          foreground: '#FFFFFF',
+          50: '#F0FDF4',
+          100: '#DCFCE7',
+          600: '#15803D',
+        },
+        danger: {
+          DEFAULT: '#DC2626',
+          foreground: '#FFFFFF',
+          50: '#FEF2F2',
+          100: '#FEE2E2',
+          600: '#DC2626',
+        },
+        muted: { DEFAULT: '#F1F5F9', foreground: '#64748B' },
+        card: { DEFAULT: '#FFFFFF', foreground: '#0F172A' },
+        popover: { DEFAULT: '#FFFFFF', foreground: '#0F172A' },
+        secondary: { DEFAULT: '#F1F5F9', foreground: '#172554' },
+        destructive: { DEFAULT: '#DC2626', foreground: '#FFFFFF' },
+      },
+      fontFamily: {
+        sans: ['var(--font-inter)', 'var(--font-arabic)', 'system-ui', 'sans-serif'],
+        heading: ['var(--font-heading)', 'var(--font-inter)', 'system-ui', 'sans-serif'],
+        arabic: ['var(--font-arabic)', 'sans-serif'],
+        'arabic-heading': ['var(--font-arabic-heading)', 'sans-serif'],
+      },
+      borderRadius: { lg: '12px', md: '10px', sm: '8px', xl: '14px', '2xl': '16px' },
+      boxShadow: {
+        card: '0 1px 2px rgba(23, 37, 84, 0.04), 0 1px 3px rgba(23, 37, 84, 0.06)',
+        'card-hover': '0 4px 16px rgba(23, 37, 84, 0.08), 0 2px 6px rgba(23, 37, 84, 0.05)',
+        pop: '0 12px 40px rgba(23, 37, 84, 0.14)',
+      },
+      keyframes: {
+        'accordion-down': { from: { height: '0' }, to: { height: 'var(--radix-accordion-content-height)' } },
+        'accordion-up': { from: { height: 'var(--radix-accordion-content-height)' }, to: { height: '0' } },
+        shimmer: { '100%': { transform: 'translateX(100%)' } },
+      },
+      animation: {
+        'accordion-down': 'accordion-down 0.2s ease-out',
+        'accordion-up': 'accordion-up 0.2s ease-out',
+        shimmer: 'shimmer 1.6s infinite',
+      },
+    },
+  },
+  plugins: [require('tailwindcss-animate')],
+};
+export default config;
