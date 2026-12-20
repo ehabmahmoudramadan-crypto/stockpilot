@@ -19,10 +19,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unpack the source
+      - name: Unpack the newest source archive
         run: |
           mkdir -p src
-          tar -xzf source.tar.gz -C src
+          ARCHIVE=$(ls -1t source*.tar.gz | head -n 1)
+          echo "unpacking $ARCHIVE"
+          tar -xzf "$ARCHIVE" -C src
       - uses: actions/setup-node@v4
         with:
           node-version: 20
