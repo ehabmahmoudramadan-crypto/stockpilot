@@ -22,7 +22,7 @@ jobs:
       - name: Unpack the newest source archive
         run: |
           mkdir -p src
-          ARCHIVE=$(ls -1t source*.tar.gz | head -n 1)
+          ARCHIVE=$(ls -1v source*.tar.gz | tail -n 1)
           echo "unpacking $ARCHIVE"
           tar -xzf "$ARCHIVE" -C src
       - uses: actions/setup-node@v4
